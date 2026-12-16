@@ -1,0 +1,5 @@
+.wbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.wbar b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.wbar small{margin:0;font-size:11px}
+.hid{display:none}.set.wu span{color:var(--ac);font-weight:800}.set span[data-a]{padding:10px 0}
+.nt{margin:8px 0 0;font-size:14px;padding:10px 12px}
+.pls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pl{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.row2 button{flex:none}
