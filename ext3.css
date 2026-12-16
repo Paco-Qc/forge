@@ -1,0 +1,4 @@
+.chip,button,nav,.set span{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body,button,.chip,input,select,#wpk{touch-action:manipulation}
+.nt,textarea,select{font-size:16px}
+#wpk .sh{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}

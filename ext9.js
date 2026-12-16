@@ -34,6 +34,6 @@ function cdCard(){const now=weekStart(),a=[];for(let i=7;i>=0;i--){const s=cdDay
 return `<div class=card><div class=row2><b>Cardio</b>${B('Ajouter','cdq','Marche inclinée','ghost')}</div>`+(tot?`<div class=bars>${a.map(v=>`<i style='height:${Math.max(4,v/mx*100)}%'></i>`).join('')}</div><small>Minutes par semaine, 8 dernières semaines : ${tot} min au total</small>`:'<small>Aucun cardio enregistré</small>')+`</div>`}
 const prog9=progv;progv=function(){const h=prog9(),c=cdCard(),k='<div class=card><b>Historique</b>';return h.indexOf(k)>=0?h.replace(k,c+k):h+c};
 const nav9=A.nav;A.nav=v=>{nav9(v);if(v=='home'||v=='prog')loadCd().then(()=>{if(view==v&&!cur)render()})};
-const render9=render;render=function(){if(view=='cardio'){$('#app').innerHTML=cardiov()+(()=>{const v0=view;view='home';const n=navh();view=v0;return n})();window.scrollTo(0,0);return}render9()};
+let lv9='';const render9=render;render=function(){const was=lv9;lv9=view;if(view=='cardio'){const y=window.scrollY||0;$('#app').innerHTML=cardiov()+(()=>{const v0=view;view='home';const n=navh();view=v0;return n})();window.scrollTo(0,was=='cardio'?y:0);return}render9()};
 setTimeout(()=>loadCd().then(()=>{if(!cur&&(view=='home'||view=='prog'))render()}),1800);
 render();
