@@ -1,0 +1,11 @@
+'use strict';
+/* ---- Photos d'époque (Wikimedia Commons) dans « Histoire du muscle » ---- */
+const st16=document.createElement('style');st16.textContent=".pic{margin:6px 0 4px}.pic img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;object-position:top;border-radius:12px;background:#15151c;min-height:140px}.pic small{margin:6px 0 0;line-height:1.35}.pic a{color:#ffb347}";document.head.appendChild(st16);
+const CMF='https://commons.wikimedia.org/wiki/Special:FilePath/',CMP='https://commons.wikimedia.org/wiki/File:';
+const imgUrl=f=>CMF+encodeURIComponent(f)+'?width=720';
+HIS[1][2]='Sandow,_Eugene_-_1889_by_Henry_Van_der_Weyde_(1838-1924).jpg';HIS[1][3]='Eugen Sandow en 1889, photo de Henry Van der Weyde · domaine public';
+HIS.splice(4,0,["Âge d'or, années 1970","Arnold Schwarzenegger a remporté le Mr. Olympia sept fois : de 1970 à 1975, puis en 1980. Le documentaire Pumping Iron (1977), centré sur le concours de 1975, a fait connaître le bodybuilding au grand public.",'Arnold_Schwarzenegger_1974.jpg','Arnold Schwarzenegger en 1974 · photo sans avis de droit d\'auteur, domaine public selon Wikimedia Commons'],["Années 2000","Ronnie Coleman a gagné le Mr. Olympia huit années de suite, de 1998 à 2005, égalant le record de Lee Haney. Il est resté célèbre pour sa masse, sa condition physique et ses entraînements très lourds.",'Ronnie_Coleman_8_x_Mr_Olympia_-_2009_-_2_(cropped).png','Ronnie Coleman en 2009 · photo : <a href=\'https://www.localfitness.com.au\' target=_blank rel=noopener>www.localfitness.com.au</a> · licence CC BY-SA 3.0']);
+hisCard=function(){if(HI15==null)HI15=doy15()%HIS.length;const e=HIS[HI15%HIS.length],pic=e[2]?`<div class=pic><img src='${escA(imgUrl(e[2]))}' alt='${escA(e[3].replace(/<[^>]+>/g,''))}' loading=lazy decoding=async><small>${e[3].indexOf('<a')>=0?e[3]:esc(e[3])} · <a href='${escA(CMP+encodeURIComponent(e[2]))}' target=_blank rel=noopener>source</a></small></div>`:'';
+return `<div class='card hh2'><span class=era>Histoire du muscle · ${esc(e[0])}</span>${pic}<p>${esc(e[1])}</p>${B('Une autre histoire','hist15',null,'ghost')}</div>`};
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName=='IMG'&&t.closest){const p=t.closest('.pic');if(p)p.style.display='none'}},true);
+render();
