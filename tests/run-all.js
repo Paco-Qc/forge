@@ -13,6 +13,7 @@ const CHK={
 'accueil-programme.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'cardio-pas.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'analyse-coach.test.js':o=>Object.keys(o).every(k=>o[k]===true),
+'analyse-seances.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'analyse-approfondie.test.js':o=>Object.keys(o).every(k=>o[k]===true)};
 let bad=0;
 for(const f of files){const r=spawnSync('node',[path.join('tests',f)],{encoding:'utf8',timeout:60000});let ok=r.status===0&&!/Error/.test(r.stderr||''),det='';

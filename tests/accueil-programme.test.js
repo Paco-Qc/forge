@@ -9,7 +9,7 @@ const stub={from:t=>global.MOCK(t),auth:{onAuthStateChange(){},getSession:async(
 global.setTimeout=()=>0;global.setInterval=()=>0;global.clearInterval=()=>{};
 store['forge_guest']='1';
 const fs=require('fs');
-let src=['app.js','ext.js','ext2.js','ext3.js','ext4.js','ext5.js','ext6.js','ext7.js','ext8.js','ext9.js','ext10.js','ext11.js','ext12.js','ext13.js','ext14.js','ext15.js','ext16.js','ext17.js','ext18.js','ext19.js','ext20.js','ext21.js','ext22.js','ext23.js','ext24.js','ext25.js','ext26.js','ext27.js','ext28.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n').replace(/\ninit\(\);\n/,'\n');
+let src=['app.js','ext.js','ext2.js','ext3.js','ext4.js','ext5.js','ext6.js','ext7.js','ext8.js','ext9.js','ext10.js','ext11.js','ext12.js','ext13.js','ext14.js','ext15.js','ext16.js','ext17.js','ext18.js','ext19.js','ext20.js','ext21.js','ext22.js','ext23.js','ext24.js','ext25.js','ext26.js','ext27.js','ext28.js','ext29.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n').replace(/\ninit\(\);\n/,'\n');
 src+=`
 globalThis.X={A,render,html:()=>el._h,setUser:u=>{user=u},setView:v=>{view=v},home:()=>home(),plist:()=>plist(),calv:()=>calv(),setHist:h=>{hist=h},setCalM:v=>{calM=v},gp,mev:()=>mev(),LS,weekStart,phase,SRset:v=>{SR=v}};`;
 (0,eval)(src);
@@ -52,5 +52,5 @@ X.A.pwk(9);o.pwkBad=X.phase().w==5;
 /* faits : plateau/record */
 const sr={};sr[P.d[ks[0]].e[0][0]]=[1,2,3,4,5].map(i=>({d:new Date(now-(6-i)*DAY).toISOString().slice(0,10),top:100,e1:i==5?140:120,vol:1000,n:3,best:'100×8'}));X.SRset(sr);
 X.setHist(mkh([1]));let f=X.home();o.fact=/Le coach/.test(f)&&/class=fact/.test(f);
-o.ver=/Forge v34/.test(X.mev())&&/Affichage de l’accueil/.test(X.mev());
+o.ver=/Forge v35/.test(X.mev())&&/Affichage de l’accueil/.test(X.mev());
 console.log(JSON.stringify(o));
