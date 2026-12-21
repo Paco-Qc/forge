@@ -1,0 +1,16 @@
+'use strict';
+/* ---- v42 : rappel de séance planifié (envoyé par le serveur les jours choisis, jamais si la séance est déjà faite) ---- */
+const st37=document.createElement('style');st37.textContent=`.rm37{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rm37 button{width:auto;min-height:40px;padding:8px 12px;margin:0;font-size:13px}.rm37 input{width:auto;min-height:40px;margin:0}`;document.head.appendChild(st37);
+const D37=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+let REM37=LS('forge_rem')||{enabled:false,days:[1,3,5],at_time:'17:30'},LD37=false;
+function tz37(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Toronto'}catch(e){return 'America/Toronto'}}
+async function load37(){if(!user||!SB||LD37)return;LD37=true;try{const r=await SB.from('reminder_prefs').select('enabled,days,at_time').maybeSingle();if(r&&r.data){REM37={enabled:!!r.data.enabled,days:Array.isArray(r.data.days)?r.data.days.map(Number):[1,3,5],at_time:r.data.at_time||'17:30'};SV('forge_rem',REM37);if(view=='me')render()}}catch(e){}}
+async function save37(){if(!user||!SB)return false;try{const r=await SB.from('reminder_prefs').upsert({user_id:user.id,enabled:REM37.enabled,days:REM37.days,at_time:REM37.at_time,tz:tz37(),updated_at:new Date().toISOString()},{onConflict:'user_id'});if(r&&r.error)throw r.error;SV('forge_rem',REM37);return true}catch(e){return false}}
+function remCard(){if(!user)return '';load37();const p=LS('forge_push')||{},on=!!REM37.enabled,days=[1,2,3,4,5,6,0];
+const chips=days.map(d=>`<button class='${REM37.days.includes(d)?'pri':'ghost'}' data-a=remday data-v=${d}>${D37[d]}</button>`).join('');
+const warn=p.on?'':'<small>Active d\u2019abord les notifications ci-dessus.</small>';
+return `<div class=card><b>Rappel de séance</b><small>Forge t\u2019envoie une notification à l\u2019heure choisie, les jours cochés. Rien n\u2019est envoyé si tu as déjà enregistré une séance ce jour-là.</small>${warn}${B(on?'Rappel activé : désactiver':'Activer le rappel','remtog',null,on?'ghost':'pri')}<div class=rm37>${chips}</div><div class=rm37><span>Heure</span><input type=time id=remt value='${esc(REM37.at_time)}'></div><small>Fuseau : ${esc(tz37())}</small></div>`}
+A.remtog=async()=>{if(!REM37.enabled&&!(LS('forge_push')||{}).on)return toast('Active d\u2019abord les notifications');if(!REM37.enabled&&!REM37.days.length)return toast('Choisis au moins un jour');REM37.enabled=!REM37.enabled;const ok=await save37();toast(ok?(REM37.enabled?'Rappel activé':'Rappel désactivé'):'Enregistrement impossible pour le moment');render()};
+A.remday=async v=>{const d=+v,s=new Set(REM37.days);s.has(d)?s.delete(d):s.add(d);REM37.days=[...s].sort((a,b)=>a-b);if(!REM37.days.length)REM37.enabled=false;const ok=await save37();if(!ok)toast('Enregistrement impossible pour le moment');render()};
+document.addEventListener('change',async e=>{const t=e.target;if(!t||t.id!=='remt')return;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t.value))return toast('Heure invalide');REM37.at_time=t.value;const ok=await save37();toast(ok?'Heure enregistrée':'Enregistrement impossible pour le moment')});
+const mev37=mev;mev=function(){return mev37().replace('<div class=card><b>Chrono de repos</b>',remCard()+'<div class=card><b>Chrono de repos</b>').replace(/Forge v\d+/,'Forge v42')};
