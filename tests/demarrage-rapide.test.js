@@ -1,0 +1,41 @@
+global.DB={workouts:[],workout_sets:[],cardio_sessions:[],body_weights:[],body_measurements:[],user_data:[]};global.NID=0;global.OPS=[];global.CAP=[];
+global.MOCK=t=>{const f=[];let op='select',rng=null,pend=null,sel=false;const q={select(){sel=true;return q},order(){return q},range(a,b){rng=[a,b];return q},eq(c,v){f.push(r=>r[c]==v);return q},in(c,vs){f.push(r=>vs.includes(r[c]));return q},gte(c,v){f.push(r=>r[c]>=v);return q},limit(){return q},lt(){return q},delete(){op='delete';return q},insert(o){op='insert';pend=Array.isArray(o)?o:[o];return q},upsert(){return q},single(){return q},
+then(res,rej){let d=null;const rows=()=>(DB[t]||[]).filter(x=>f.every(g=>g(x)));if(op=='insert'){const n=pend.map(x=>Object.assign({id:'n'+(++NID)},x));n.forEach(x=>DB[t].push(x));OPS.push('ins:'+t+':'+n.length);d=sel?n[0]:null}else if(op=='delete'){const del=rows();DB[t]=DB[t].filter(x=>!del.includes(x));OPS.push('del:'+t);d=[]}else{let r=rows();if(rng)r=r.slice(rng[0],rng[1]+1);d=r}return Promise.resolve({data:d,error:null}).then(res,rej)}};return q};
+const store={};global.localStorage={getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]},get length(){return Object.keys(store).length},key:i=>Object.keys(store)[i]};
+let SETS=[],NTS=[];
+global.el={style:{},textContent:'',value:'',dataset:{},setAttribute(){},appendChild(){},classList:{contains(){return false},toggle(){}},set innerHTML(v){this._h=v},get innerHTML(){return this._h},querySelector(){return el},querySelectorAll(){return[]},closest(){return null}};
+global.document={head:{appendChild(){}},body:{appendChild(){}},addEventListener(){},querySelector:()=>el,querySelectorAll:()=>[],createElement:()=>({set textContent(v){},set textContent(v){this._t=v},get innerHTML(){return String(this._t)},set innerHTML(v){}})};
+const stub={from:t=>global.MOCK(t),auth:{onAuthStateChange(){},getSession:async()=>({data:{session:null}})}};global.window={scrollTo(){},scrollY:0,supabase:{createClient:()=>stub}};global.location={hash:'',pathname:'/'};global.history={replaceState(){}};global.navigator={};
+global.setTimeout=()=>0;global.setInterval=()=>0;global.clearInterval=()=>{};
+store['forge_guest']='1';
+const fs=require('fs');
+let src=['app.js','ext.js','ext2.js','ext3.js','ext4.js','ext5.js','ext6.js','ext7.js','ext8.js','ext9.js','ext10.js','ext11.js','ext12.js','ext13.js','ext14.js','ext15.js','ext16.js','ext17.js','ext18.js','ext19.js','ext20.js','ext21.js','ext22.js','ext23.js','ext24.js','ext25.js','ext26.js','ext27.js','ext28.js','ext29.js','ext30.js','ext31.js','ext32.js','ext33.js','ext34.js','ext35.js','ext36.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n').replace(/\ninit\(\);\n/,'\n');
+src+=`
+globalThis.X={setUser:u=>{user=u},getHist:()=>hist,setHist:h=>{hist=h},boot:()=>BOOT36,setBoot:b=>{BOOT36=b},setLh:f=>{lh36=f},setCp:f=>{cp36=f},loadHist:()=>loadHist(),cPull:()=>cPull(),setView:v=>{view=v},fresh:()=>fresh36(),setRender:f=>{render=f},mev:()=>mev()};`;
+(0,eval)(src);
+const X=globalThis.X,o={};
+const tick=()=>new Promise(r=>setImmediate(r));
+(async()=>{
+X.setUser({id:'u1'});
+const cached=[{d:'2026-12-01T10:00:00Z',day:'A',sets:5,vol:100}],fresh=[{d:'2026-12-02T10:00:00Z',day:'B',sets:6,vol:200},cached[0]];
+localStorage.setItem('forge_hc',JSON.stringify({u:'u1',h:cached}));
+let release;X.setLh(()=>new Promise(r=>{release=r}));X.setBoot(true);
+let done=false;X.loadHist().then(()=>{done=true});await tick();
+o.rapide=done&&X.getHist().length==1&&X.getHist()[0].day=='A'&&X.boot()===false;
+let rend=0;X.setView('home');X.setRender(()=>{rend++});
+X.setLh(async()=>{X.setHist(fresh)});
+X.setBoot(true);await X.loadHist();await tick();await tick();
+o.maj=X.getHist().length==2&&JSON.parse(localStorage.getItem('forge_hc')).h.length==2&&rend>=1;
+rend=0;X.setView('wk');X.fresh();o.pasEnSeance=rend==0;
+X.setView('home');X.fresh();o.rafraichit=rend==1;
+let waited=false;X.setLh(()=>new Promise(r=>setImmediate(()=>{waited=true;X.setHist(cached);r()})));
+X.setBoot(false);await X.loadHist();o.normal=waited&&X.getHist().length==1;
+localStorage.setItem('forge_hc',JSON.stringify({u:'u2',h:cached}));X.setBoot(true);waited=false;
+await X.loadHist();o.autreUtilisateur=waited;
+localStorage.removeItem('forge_hc');X.setBoot(true);waited=false;await X.loadHist();o.sansCache=waited&&!!JSON.parse(localStorage.getItem('forge_hc'));
+let cpDone=false;X.setCp(()=>new Promise(r=>setImmediate(()=>{cpDone=true;r()})));
+X.setBoot(true);await X.cPull();o.cpDemarrage=cpDone===false;await tick();await tick();o.cpFin=cpDone;
+X.setBoot(false);cpDone=false;await X.cPull();o.cpNormal=cpDone;
+o.ver=/Forge v41/.test(X.mev());
+console.log(JSON.stringify(o));
+})();
