@@ -13,6 +13,8 @@ const CHK={
 'accueil-programme.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'cardio-pas.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'analyse-coach.test.js':o=>Object.keys(o).every(k=>o[k]===true),
+'export-garmin.test.js':o=>Object.keys(o).every(k=>o[k]===true),
+'bibliotheque-fiches.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'import-pas.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'seance-objectifs.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'analyse-seances.test.js':o=>Object.keys(o).every(k=>o[k]===true),

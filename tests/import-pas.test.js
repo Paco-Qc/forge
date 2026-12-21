@@ -11,7 +11,7 @@ store['forge_guest']='1';
 const fs=require('fs');
 let src=['app.js','ext.js','ext2.js','ext3.js','ext4.js','ext5.js','ext6.js','ext7.js','ext8.js','ext9.js','ext10.js','ext11.js','ext12.js','ext13.js','ext14.js','ext15.js','ext16.js','ext17.js','ext18.js','ext19.js','ext20.js','ext21.js','ext22.js','ext23.js','ext24.js','ext25.js','ext26.js','ext27.js','ext28.js','ext29.js','ext30.js','ext31.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n').replace(/\ninit\(\);\n/,'\n');
 src+=`
-globalThis.X={parse:s=>parsePas31(s),imp:s=>impPas31(s),A,mev:()=>mev(),STG:()=>STG(),setUser:u=>{user=u},cdDay};`;
+globalThis.X={parse:s=>parsePas31(s),imp:s=>impPas31(s),A,mev:()=>mev(),STG:()=>STG(),sk:()=>SK31,setUser:u=>{user=u},cdDay};`;
 (0,eval)(src);
 
 const X=globalThis.X,o={};global.confirm=()=>true;
@@ -27,9 +27,20 @@ const n=X.imp(day(1)+'=8234\n'+day(0)+'=2100');const st=JSON.parse(localStorage.
 o.merge=n==2&&st[day(1)]===8234&&st[day(0)]===2100&&st[day(9)]===4000;
 const imp=JSON.parse(localStorage.getItem('forge_pas_imp'));o.meta=imp&&imp.n==2&&imp.d==day(0);
 o.none=X.imp('rien')===0&&JSON.parse(localStorage.getItem('forge_steps'))[day(9)]===4000;
-let h=X.mev();o.card=/Pas depuis Apple Santé/.test(h)&&/data-a='pimp'/.test(h)&&/data-a='ppaste'/.test(h)&&/id=pasi/.test(h)&&/shortcuts:\/\/run-shortcut\?name=Sant%C3%A9%20vers%20Forge/.test(h)&&/Dernier import/.test(h)&&/fusionner/.test(h);
+let h=X.mev();o.card=/Pas depuis Apple Santé/.test(h)&&/data-a='pimp'/.test(h)&&/data-a='ppaste'/.test(h)&&/id=pasi/.test(h)&&/shortcuts:\/\/run-shortcut\?name=Sant%C3%A9%20vers%20Forge/.test(h)&&/Dernier import/.test(h)&&/double comptage/.test(h)&&/Répéter avec chaque/.test(h)&&(h.match(/class=pj31/g)||[]).length==7;
 o.clean=!/undefined|NaN|\[object/.test(h);
-o.ver=/Forge v37/.test(h);
+o.ver=/Forge v38/.test(h);
+o.dup=X.parse(day(1)+'=0\n'+day(1)+'=8000')[day(1)]===8000&&X.parse(day(1)+'=8000\n'+day(1)+'=0')[day(1)]===8000;
+localStorage.setItem('forge_steps',JSON.stringify({[day(1)]:5000}));
+const nz=X.imp(day(1)+'=0\n'+day(2)+'=7000');const s2=JSON.parse(localStorage.getItem('forge_steps'));
+o.zero=nz==1&&X.sk()==1&&s2[day(1)]===5000&&s2[day(2)]===7000;
+o.zeroOnly=X.imp(day(1)+'=0')===0&&X.sk()==1&&JSON.parse(localStorage.getItem('forge_steps'))[day(1)]===5000;
+o.zeroNew=X.imp(day(3)+'=0')===1&&JSON.parse(localStorage.getItem('forge_steps'))[day(3)]===0;
+localStorage.setItem('forge_steps','{}');
+const wk=[0,1,2,3,4,5,6].map(i=>day(i)+'='+(5000+i*100)).join('\n');
+const n7=X.imp(wk);const s3=JSON.parse(localStorage.getItem('forge_steps')),m7=JSON.parse(localStorage.getItem('forge_pas_imp'));
+o.week=n7==7&&s3[day(6)]===5600&&s3[day(0)]===5000&&m7.n==7&&m7.f==day(6)&&m7.d==day(0);
+const h7=X.mev();o.weekUi=/Dernier import/.test(h7)&&(h7.match(/class=pj31/g)||[]).length==7&&/5\s?600|5\u202f600|5 600/.test(h7.replace(/\u202f/g,' '));
 global.navigator.clipboard={readText:async()=>day(6)+'=3333'};
 X.A.pimp().then(()=>{o.clip=JSON.parse(localStorage.getItem('forge_steps'))[day(6)]===3333;
  global.navigator.clipboard={readText:async()=>{throw new Error('refus')}};return X.A.pimp()}).then(()=>{o.clipDenied=JSON.parse(localStorage.getItem('forge_steps'))[day(6)]===3333;console.log(JSON.stringify(o))});
