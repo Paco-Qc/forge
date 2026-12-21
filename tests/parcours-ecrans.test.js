@@ -9,10 +9,10 @@ const mk=(ex,mu,o,n,w,r,ck,wu)=>({dataset:{ex,mu,o:String(o),n:String(n),wu:wu?'
 store['forge_guest']='1';
 const fs=require('fs');
 
-let src=['app.js','ext.js','ext2.js','ext3.js','ext4.js','ext5.js','ext6.js','ext7.js','ext8.js','ext9.js','ext10.js','ext11.js','ext12.js','ext13.js','ext14.js','ext15.js','ext16.js','ext17.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n').replace(/\ninit\(\);\n/,'\n');
+let src=['app.js','ext.js','ext2.js','ext3.js','ext4.js','ext5.js','ext6.js','ext7.js','ext8.js','ext9.js','ext10.js','ext11.js','ext12.js','ext13.js','ext14.js','ext15.js','ext16.js','ext17.js','ext18.js','ext19.js','ext20.js','ext21.js','ext22.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n').replace(/\ninit\(\);\n/,'\n');
 src=src.replace("function ik(a,b,l1,l2,pr){","function ik(a,b,l1,l2,pr){{const d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>l1+l2||d<Math.abs(l1-l2)){(globalThis.RCH=globalThis.RCH||[]).push([globalThis.CTX,Math.round(d),l1+l2])}}");
 src+=`
-globalThis.X={setView:v=>{view=v},setUser:u=>{user=u},A,render,gs:()=>gs,html:()=>el._h,setGres:v=>{gres=v},setBd:v=>{bd=v},sumv:()=>typeof sumv,SMYset:v=>{SMY=v},EX,MAP,DG,POSE,CUE,PD7,genAdv,SP7,LM7,gp,A,wk,setCur:v=>{cur=v},gsr:()=>gs,home,TP7,LIST7,sv,unit,B};`;
+globalThis.X={hero:()=>heroCard(),his:()=>hisCard(),HIS,THU,srcChain,EH:0,setView:v=>{view=v},setUser:u=>{user=u},A,render,gs:()=>gs,html:()=>el._h,setGres:v=>{gres=v},setBd:v=>{bd=v},sumv:()=>typeof sumv,SMYset:v=>{SMY=v},EX,MAP,DG,POSE,CUE,PD7,genAdv,SP7,LM7,gp,A,wk,setCur:v=>{cur=v},gsr:()=>gs,home,TP7,LIST7,sv,unit,B};`;
 (0,eval)(src);
 
 const X=globalThis.X,out={};store['forge_guest']='1';global.confirm=()=>true;
@@ -27,4 +27,4 @@ views.forEach(v=>{try{X.setView(v);if(v=='build')X.A.bnew();if(v=='sum')X.SMYset
 ['std','adv'].forEach(m=>{try{X.setView('gen');X.A.gopt('mode:'+m);X.render();grab('gen-'+m);X.A.ggo();grab('genres-'+m);X.A.gre();grab('genre2-'+m)}catch(e){probs.push(['throw','gen-'+m,e.stack.slice(0,200)])}});
 // séance avec programme avancé + standard
 try{X.A.guse();X.A.start(Object.keys(JSON.parse(store['forge_progs']?store['forge_progs']:'{}')).length?Object.keys(Object.values(JSON.parse(store['forge_progs']))[0].d)[0]:'A');X.render();grab('wk-adv')}catch(e){probs.push(['throw','wk-adv',e.stack.slice(0,200)])}
-console.log(JSON.stringify({views:Object.keys(seen).length,probs:probs.slice(0,25),n:probs.length}));
+const hh=X.hero(),hs=X.his(),hm=X.A.hist15&&true;const ch=X.srcChain(X.HIS.find(e=>e[2])[2],330);const o18={hero:/class=hbg/.test(hh)&&/fill-opacity='.62'/.test(hh)&&/<\/svg><\/div>/.test(hh),his:/class=hth/.test(hs)&&/class=hrow/.test(hs)&&/source<\/a>/.test(hs),chain:ch.length==3&&/\/thumb\//.test(ch[0])&&/330px-/.test(ch[0]),thu:ch[0]};X.A.xlib();grab('xlib');X.A.hgal();grab('hgal');console.log(JSON.stringify({o18,views:Object.keys(seen).length,probs:probs.slice(0,25),n:probs.length}));
