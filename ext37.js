@@ -1,5 +1,5 @@
 'use strict';
-/* ---- v42 : rappel de séance planifié (envoyé par le serveur les jours choisis, jamais si la séance est déjà faite) ---- */
+/* ---- v43 : rappel de séance planifié (envoyé par le serveur les jours choisis, jamais si la séance est déjà faite) ---- */
 const st37=document.createElement('style');st37.textContent=`.rm37{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rm37 button{width:auto;min-height:40px;padding:8px 12px;margin:0;font-size:13px}.rm37 input{width:auto;min-height:40px;margin:0}`;document.head.appendChild(st37);
 const D37=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
 let REM37=LS('forge_rem')||{enabled:false,days:[1,3,5],at_time:'17:30'},LD37=false;
@@ -13,4 +13,4 @@ return `<div class=card><b>Rappel de séance</b><small>Forge t\u2019envoie une n
 A.remtog=async()=>{if(!REM37.enabled&&!(LS('forge_push')||{}).on)return toast('Active d\u2019abord les notifications');if(!REM37.enabled&&!REM37.days.length)return toast('Choisis au moins un jour');REM37.enabled=!REM37.enabled;const ok=await save37();toast(ok?(REM37.enabled?'Rappel activé':'Rappel désactivé'):'Enregistrement impossible pour le moment');render()};
 A.remday=async v=>{const d=+v,s=new Set(REM37.days);s.has(d)?s.delete(d):s.add(d);REM37.days=[...s].sort((a,b)=>a-b);if(!REM37.days.length)REM37.enabled=false;const ok=await save37();if(!ok)toast('Enregistrement impossible pour le moment');render()};
 document.addEventListener('change',async e=>{const t=e.target;if(!t||t.id!=='remt')return;if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t.value))return toast('Heure invalide');REM37.at_time=t.value;const ok=await save37();toast(ok?'Heure enregistrée':'Enregistrement impossible pour le moment')});
-const mev37=mev;mev=function(){return mev37().replace('<div class=card><b>Chrono de repos</b>',remCard()+'<div class=card><b>Chrono de repos</b>').replace(/Forge v\d+/,'Forge v42')};
+const mev37=mev;mev=function(){return mev37().replace('<div class=card><b>Chrono de repos</b>',remCard()+'<div class=card><b>Chrono de repos</b>').replace(/Forge v\d+/,'Forge v43')};
