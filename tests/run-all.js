@@ -16,6 +16,7 @@ const CHK={
 'export-garmin.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'bibliotheque-fiches.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'import-pas.test.js':o=>Object.keys(o).every(k=>o[k]===true),
+'recap-seance.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'seance-objectifs.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'analyse-seances.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'analyse-approfondie.test.js':o=>Object.keys(o).every(k=>o[k]===true)};
