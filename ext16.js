@@ -1,6 +1,6 @@
 'use strict';
 /* ---- Photos d'époque (Wikimedia Commons) dans « Histoire du muscle » ---- */
-const APP_V='v25';
+const APP_V='v26';
 const st16=document.createElement('style');st16.textContent=".pic{margin:6px 0 4px}.pic img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;object-position:top;border-radius:12px;background:#15151c;min-height:140px}.pic small{margin:6px 0 0;line-height:1.35}.pic a{color:#ffb347}.pic .pe{display:none;background:#26202a;border-radius:12px;padding:14px;font-size:13px;color:#c9c9d6;line-height:1.4}";document.head.appendChild(st16);
 const UP='https://upload.wikimedia.org/wikipedia/commons/',CMF='https://commons.wikimedia.org/wiki/Special:FilePath/',CMP='https://commons.wikimedia.org/wiki/File:';
 const DIRECT={'Sandow,_Eugene_-_1889_by_Henry_Van_der_Weyde_(1838-1924).jpg':'e/e2/','Arnold_Schwarzenegger_1974.jpg':'0/05/','Ronnie_Coleman_8_x_Mr_Olympia_-_2009_-_2_(cropped).png':'7/7f/'};
