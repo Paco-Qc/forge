@@ -10,7 +10,8 @@ const CHK={
 'bibliotheque-histoire.test.js':o=>Object.keys(o).every(k=>o[k]===true),
 'volume-seance.test.js':o=>o.vol&&o.sets&&o.rows&&o.warm&&o.sum&&o.view,
 'sauvegarde-ressenti.test.js':o=>Object.keys(o).every(k=>o[k]===true),
-'accueil-programme.test.js':o=>Object.keys(o).every(k=>o[k]===true)};
+'accueil-programme.test.js':o=>Object.keys(o).every(k=>o[k]===true),
+'cardio-pas.test.js':o=>Object.keys(o).every(k=>o[k]===true)};
 let bad=0;
 for(const f of files){const r=spawnSync('node',[path.join('tests',f)],{encoding:'utf8',timeout:60000});let ok=r.status===0&&!/Error/.test(r.stderr||''),det='';
 if(ok&&CHK[f]){try{const line=(r.stdout||'').split('\n').find(l=>l.trim().startsWith('{'));ok=!!CHK[f](JSON.parse(line))}catch(e){ok=false;det=' (sortie illisible)'}}
