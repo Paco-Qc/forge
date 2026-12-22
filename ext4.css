@@ -1,4 +1,4 @@
-/* ---- v45 : image de marque + design (typographie, contrastes, cibles tactiles, performance) ----
+/* ---- v46 : image de marque + design (typographie, contrastes, cibles tactiles, performance) ----
    Chargé en dernier ; sélecteurs préfixés par « html » pour l'emporter sur les styles injectés par les scripts. */
 :root{color-scheme:dark;--bg:#090C11;--c1:#161922;--c2:#11141B;--ln:#272B36;--mu:#9B9BAB;--ac:#EE6208;--ac2:#DB5509;--cream:#F8E9D2;--on-ac:#17100A}
 @media (prefers-contrast:more){:root{--mu:#B8B8C6;--ln:#4A4F5E}}
@@ -8,8 +8,8 @@ html h1,html h2{line-height:1.15;text-wrap:balance}html h2{font-size:28px;letter
 html small,html p{text-wrap:pretty}html small{color:var(--mu)}
 /* marque */
 html .brand{gap:12px;font-size:0;letter-spacing:0;margin:8px 0 4px;align-items:center}
-html .brand::before{width:46px;height:33px;background:url(logo.svg?v=45) center/contain no-repeat;filter:drop-shadow(0 0 12px rgba(238,98,8,.35))}
-html .brand span{display:block;width:108px;height:18px;background:url(wordmark.svg?v=45) left center/contain no-repeat;color:transparent;font-size:0}
+html .brand::before{width:46px;height:33px;background:url(logo.svg?v=46) center/contain no-repeat;filter:drop-shadow(0 0 12px rgba(238,98,8,.35))}
+html .brand span{display:block;width:108px;height:18px;background:url(wordmark.svg?v=46) left center/contain no-repeat;color:transparent;font-size:0}
 html .auth .brand::before{width:84px;height:60px}html .auth .brand span{width:190px;height:32px;background-position:center}
 /* accent : orange de la marque, texte foncé sur fond orange (contraste 7:1 au lieu de 2,9:1) */
 html .pri,html .pl,html .cd.on,html .seg28 button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on-ac)}
