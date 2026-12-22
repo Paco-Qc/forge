@@ -1,22 +1,22 @@
-/* ---- v43 : image de marque + design (typographie, contrastes, cibles tactiles, performance) ----
+/* ---- v44 : image de marque + design (typographie, contrastes, cibles tactiles, performance) ----
    Chargé en dernier ; sélecteurs préfixés par « html » pour l'emporter sur les styles injectés par les scripts. */
-:root{color-scheme:dark;--bg:#0B0D12;--c1:#161922;--c2:#11141B;--ln:#272B36;--mu:#9B9BAB;--ac:#F97D27;--ac2:#F2611F;--cream:#F1E8D9;--on-ac:#17100A}
+:root{color-scheme:dark;--bg:#090C11;--c1:#161922;--c2:#11141B;--ln:#272B36;--mu:#9B9BAB;--ac:#EE6208;--ac2:#DB5509;--cream:#F8E9D2;--on-ac:#17100A}
 @media (prefers-contrast:more){:root{--mu:#B8B8C6;--ln:#4A4F5E}}
 html body{font-family:system-ui,-apple-system,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums;font-optical-sizing:auto;background:var(--bg);background-attachment:scroll}
-html body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 420px at 50% -8%,rgba(249,125,39,.10),transparent 65%)}
+html body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 420px at 50% -8%,rgba(238,98,8,.10),transparent 65%)}
 html h1,html h2{line-height:1.15;text-wrap:balance}html h2{font-size:28px;letter-spacing:-.02em}
 html small,html p{text-wrap:pretty}html small{color:var(--mu)}
 /* marque */
 html .brand{gap:12px;font-size:0;letter-spacing:0;margin:8px 0 4px;align-items:center}
-html .brand::before{width:46px;height:33px;background:url(logo.svg?v=43) center/contain no-repeat;filter:drop-shadow(0 0 12px rgba(249,125,39,.35))}
-html .brand span{display:block;width:84px;height:21px;background:url(wordmark.svg?v=43) left center/contain no-repeat;color:transparent;font-size:0}
-html .auth .brand::before{width:84px;height:61px}html .auth .brand span{width:150px;height:38px;background-position:center}
+html .brand::before{width:46px;height:33px;background:url(logo.svg?v=44) center/contain no-repeat;filter:drop-shadow(0 0 12px rgba(238,98,8,.35))}
+html .brand span{display:block;width:108px;height:18px;background:url(wordmark.svg?v=44) left center/contain no-repeat;color:transparent;font-size:0}
+html .auth .brand::before{width:84px;height:60px}html .auth .brand span{width:190px;height:32px;background-position:center}
 /* accent : orange de la marque, texte foncé sur fond orange (contraste 7:1 au lieu de 2,9:1) */
 html .pri,html .pl,html .cd.on,html .seg28 button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--on-ac)}
-html .pri{font-weight:700;box-shadow:0 8px 22px rgba(249,125,39,.26)}
+html .pri{font-weight:700;box-shadow:0 8px 22px rgba(238,98,8,.26)}
 html .wd.on i,html .bl29 .sr .bb i,html .ss29 .sr .bb i,html .bar i,html .mbar i,html .bars i{background:linear-gradient(135deg,var(--ac),var(--ac2))}
-html nav button.on{background:rgba(249,125,39,.18);box-shadow:inset 0 0 0 1px rgba(249,125,39,.35)}
-html .card.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 8px 20px rgba(249,125,39,.12)}
+html nav button.on{background:rgba(238,98,8,.18);box-shadow:inset 0 0 0 1px rgba(238,98,8,.35)}
+html .card.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 8px 20px rgba(238,98,8,.12)}
 html .spark polyline{stroke:var(--ac)}
 /* surfaces : ombre plus légère (moins coûteuse à peindre sur un long défilement) */
 html .card{box-shadow:0 6px 18px rgba(0,0,0,.32)}
