@@ -11,7 +11,7 @@ const FD45=[
 ['Bœuf, faux-filet grillé','75 g cuit',191,23,'Viandes'],
 ['Porc, côtelette de longe grillée','75 g cuit',180,22,'Viandes'],
 ['Saumon de l’Atlantique d’élevage, cuit','75 g cuit',155,17,'Poissons'],
-['Thon pâle en conserve dans l’eau, égouté','75 g',87,19,'Poissons'],
+['Thon pâle en conserve dans l’eau, égoutté','75 g',87,19,'Poissons'],
 ['Œuf dur','1 gros',78,6,'Œufs'],
 ['Œufs brouillés','2 œufs',189,13,'Œufs'],
 ['Blanc d’œuf cuit','1 gros',16,3,'Œufs'],
